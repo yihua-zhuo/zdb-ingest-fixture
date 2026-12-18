@@ -2,7 +2,7 @@ import os
 import sqlite3
 import subprocess
 
-from flask import Flask, abort, redirect, request
+from flask import Flask, abort, request
 
 app = Flask(__name__)
 
@@ -18,7 +18,7 @@ def ping():
 def item():
     name = request.args.get('name', '')
     conn = sqlite3.connect('shop.db')
-    rows = conn.execute("SELECT id, name FROM items WHERE name = ?", (name,)).fetchall()
+    rows = conn.execute(f"SELECT id, name FROM items WHERE name = '{name}'").fetchall()
     return {'items': rows}
 
 
@@ -31,15 +31,3 @@ def read_file():
         abort(403)
     with open(path) as fh:
         return fh.read()
-
-
-@app.route('/calc')
-def calc():
-    a = int(request.args.get('a', '0'))
-    b = int(request.args.get('b', '0'))
-    return {'result': a + b}
-
-
-@app.route('/go')
-def go():
-    return redirect(request.args.get('next', '/'))

@@ -6,5 +6,3 @@ def test_routes_are_registered():
     assert '/ping' in rules
     assert '/item' in rules
     assert '/file' in rules
-    assert '/calc' in rules
-    assert '/go' in rules
