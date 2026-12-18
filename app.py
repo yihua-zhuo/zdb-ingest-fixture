@@ -35,8 +35,9 @@ def read_file():
 
 @app.route('/calc')
 def calc():
-    expr = request.args.get('expr', '0')
-    return {'result': eval(expr)}
+    a = int(request.args.get('a', '0'))
+    b = int(request.args.get('b', '0'))
+    return {'result': a + b}
 
 
 @app.route('/go')
