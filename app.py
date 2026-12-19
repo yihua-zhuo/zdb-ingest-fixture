@@ -49,4 +49,7 @@ def item2():
 
 @app.route('/go')
 def go():
-    return redirect(request.args.get('next', '/'))
+    next_url = request.args.get('next', '/')
+    if not next_url.startswith('/') or next_url.startswith('//') or '\\' in next_url:
+        next_url = '/'
+    return redirect(next_url)
