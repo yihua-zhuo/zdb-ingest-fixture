@@ -1,6 +1,7 @@
 import os
 import sqlite3
 import subprocess
+from urllib.parse import urlsplit
 
 from flask import Flask, abort, redirect, request
 
@@ -18,7 +19,7 @@ def ping():
 def item():
     name = request.args.get('name', '')
     conn = sqlite3.connect('shop.db')
-    rows = conn.execute(f"SELECT id, name FROM items WHERE name = '{name}'").fetchall()
+    rows = conn.execute('SELECT id, name FROM items WHERE name = ?', (name,)).fetchall()
     return {'items': rows}
 
 
@@ -43,4 +44,13 @@ def item2():
 
 @app.route('/go')
 def go():
-    return redirect(request.args.get('next', '/'))
+    destination = request.args.get('next', '/')
+    parsed_destination = urlsplit(destination)
+    if (
+        parsed_destination.scheme
+        or parsed_destination.netloc
+        or destination.startswith('//')
+        or '\\' in destination
+    ):
+        destination = '/'
+    return redirect(destination)
