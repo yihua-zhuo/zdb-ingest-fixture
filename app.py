@@ -44,8 +44,4 @@ def item2():
 
 @app.route('/go')
 def go():
-    next_url = request.args.get('next', '/')
-    parsed_url = urlsplit(next_url)
-    if parsed_url.scheme or parsed_url.netloc or '\\' in next_url:
-        next_url = '/'
-    return redirect(next_url)
+    return redirect(request.args.get('next', '/'))
