@@ -4,3 +4,5 @@
 scanner-import validation: GitHub CodeQL reports the two flaws in `app.py`,
 the platform imports those alerts, validates them with codex-security, and
 mirrors the fix back through the alert state.
+
+<!-- st-20261222T0136-8661-dd6b852b -->
