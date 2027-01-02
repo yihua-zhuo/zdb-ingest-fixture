@@ -44,14 +44,4 @@ def item2():
 
 @app.route('/go')
 def go():
-    destination = request.args.get('next', '/')
-    parsed = urlparse(destination)
-    if (
-        not destination.startswith('/')
-        or destination.startswith('//')
-        or '\\' in destination
-        or parsed.scheme
-        or parsed.netloc
-    ):
-        destination = '/'
-    return redirect(destination)
+    return redirect(request.args.get('next', '/'))
